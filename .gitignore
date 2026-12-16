@@ -1,0 +1,11 @@
+.env*
+node_modules/
+.wrangler/
+__pycache__/
+.venv/
+dist/
+test-results/
+playwright-report/
+.lighthouse/
+.DS_Store
+.claude/settings.local.json

@@ -1,0 +1,13 @@
+{
+  "name": "flight-bridge-site",
+  "private": true,
+  "description": "Flight-Bridge corporate website. Static HTML and CSS built by build.py; npm is only for tests and deploys.",
+  "scripts": {
+    "build": "python3 build.py",
+    "serve": "python3 build.py && node tests/server.js",
+    "test": "python3 build.py && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}
