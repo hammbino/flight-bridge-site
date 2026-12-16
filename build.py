@@ -13,9 +13,9 @@ Python 3 standard library only. Run: python3 build.py
 - sitemap.xml and robots.txt are generated from the pages.
 """
 import json
+import math
 import re
 import shutil
-from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -76,16 +76,60 @@ def departure_board():
     data = json.loads((SRC / "data" / "departures.json").read_text())
     rows = []
     for r in data["rows"]:
-        sent = date.fromisoformat(r["sent"])
-        sent_label = f"{sent:%b} {sent.day}"
         rows.append(f"""        <tr>
           <td class="b-city">{escape(r["city"])}</td>
           <td class="b-code">{flaps(r["code"])}</td>
           <td class="b-airline">{escape(r["airline"])}</td>
           <td class="b-fare">{flaps(f"${r['fare']}")}</td>
-          <td class="b-status"><span class="status-dot" aria-hidden="true"></span>Sent {sent_label}</td>
         </tr>""")
     return "\n".join(rows)
+
+
+def route_map():
+    """Route map: Salt Lake City to each deal on the board, same order as the board rows.
+
+    Decorative (aria-hidden): the board table carries the same information for screen readers.
+    """
+    data = json.loads((SRC / "data" / "departures.json").read_text())
+    base = json.loads((SRC / "data" / "basemap.json").read_text())
+    pr = base["projection"]
+
+    def merc(lat):
+        return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+
+    scale = pr["width"] / math.radians(pr["east"] - pr["west"])
+
+    def xy(lat, lon):
+        return math.radians(lon - pr["west"]) * scale, (merc(pr["north"]) - merc(lat)) * scale
+
+    ox, oy = xy(data["origin"]["lat"], data["origin"]["lon"])
+    routes, airports = [], []
+    for r in data["rows"]:
+        x, y = xy(r["lat"], r["lon"])
+        mx, my = (ox + x) / 2, (oy + y) / 2
+        dx, dy = x - ox, y - oy
+        length = math.hypot(dx, dy)
+        nx, ny = -dy / length, dx / length  # perpendicular to the route
+        if ny > 0:  # always bow the arc north
+            nx, ny = -nx, -ny
+        bend = 0.22 * length
+        cx, cy = mx + nx * bend, my + ny * bend
+        routes.append(f'<path class="route" pathLength="1" d="M{ox:.1f} {oy:.1f}Q{cx:.1f} {cy:.1f} {x:.1f} {y:.1f}"/>')
+        airports.append(
+            f'<g class="ap"><circle cx="{x:.1f}" cy="{y:.1f}" r="4"/>'
+            f'<text x="{x + r["label_dx"]:.1f}" y="{y + r["label_dy"]:.1f}" text-anchor="{r["label_anchor"]}">{escape(r["code"])}</text></g>'
+        )
+    w, h = base["width"], base["height"]
+    return (
+        f'<svg class="route-map" viewBox="0 0 {w:.0f} {h:.0f}" aria-hidden="true" focusable="false">'
+        f'<path class="map-land" d="{base["land"]}"/>'
+        f'<path class="map-borders" d="{base["borders"]}"/>'
+        f'<g class="routes">{"".join(routes)}</g>'
+        f'<g class="airports">{"".join(airports)}</g>'
+        f'<g class="origin"><circle class="origin-ring" cx="{ox:.1f}" cy="{oy:.1f}" r="11"/>'
+        f'<circle cx="{ox:.1f}" cy="{oy:.1f}" r="5.5"/><text x="{ox + 12:.1f}" y="{oy - 12:.1f}">SLC</text></g>'
+        "</svg>"
+    )
 
 
 def nav_links(current):
@@ -110,6 +154,7 @@ def render(layout, meta, body):
         nav=nav_links(path),
         og_image=SITE + "/assets/brand/og-image.png",
         departures=departure_board(),
+        route_map=route_map(),
     )
     # Shared blocks in src/partials/<name>.html are available as {{partial_<name>}}.
     for part in sorted((SRC / "partials").glob("*.html")):

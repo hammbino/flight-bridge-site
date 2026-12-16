@@ -1,14 +1,107 @@
 {
-  "_note": "Deal emails actually sent to Traverse Tours subscribers. Source: Flight-Bridge repo scripts/deals/*.json (sent date, price, airline). Fares are as sent, not current. Newest first.",
+  "_note": "Deal emails actually sent to Traverse Tours subscribers. Source: Flight-Bridge repo scripts/deals/*.json (sent date, price, airline). Fares are as sent, not current. Newest first. lat/lon are the airports (for the route map); label_* place the airport code on the map.",
   "from": "Salt Lake City",
   "rows": [
-    {"sent": "2026-12-09", "city": "St. Thomas",      "code": "STT", "airline": "American",  "fare": 418},
-    {"sent": "2026-12-02", "city": "New York",        "code": "JFK", "airline": "JetBlue",   "fare": 617},
-    {"sent": "2026-11-30", "city": "Orange County",   "code": "SNA", "airline": "Delta",     "fare": 399},
-    {"sent": "2026-11-25", "city": "Cabo",            "code": "SJD", "airline": "Delta",     "fare": 845},
-    {"sent": "2026-11-18", "city": "Las Vegas",       "code": "LAS", "airline": "Southwest", "fare": 352},
-    {"sent": "2026-11-11", "city": "Fort Lauderdale", "code": "FLL", "airline": "Delta",     "fare": 509},
-    {"sent": "2026-11-04", "city": "San Diego",       "code": "SAN", "airline": "Southwest", "fare": 299},
-    {"sent": "2026-10-28", "city": "Honolulu",        "code": "HNL", "airline": "Southwest", "fare": 600}
-  ]
+    {
+      "sent": "2026-12-09",
+      "city": "St. Thomas",
+      "code": "STT",
+      "airline": "American",
+      "fare": 418,
+      "lat": 18.337,
+      "lon": -64.973,
+      "label_anchor": "end",
+      "label_dx": -9,
+      "label_dy": 5
+    },
+    {
+      "sent": "2026-12-02",
+      "city": "New York",
+      "code": "JFK",
+      "airline": "JetBlue",
+      "fare": 617,
+      "lat": 40.641,
+      "lon": -73.778,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": 4
+    },
+    {
+      "sent": "2026-11-30",
+      "city": "Orange County",
+      "code": "SNA",
+      "airline": "Delta",
+      "fare": 399,
+      "lat": 33.676,
+      "lon": -117.868,
+      "label_anchor": "end",
+      "label_dx": -9,
+      "label_dy": -3
+    },
+    {
+      "sent": "2026-11-25",
+      "city": "Cabo",
+      "code": "SJD",
+      "airline": "Delta",
+      "fare": 845,
+      "lat": 23.152,
+      "lon": -109.721,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": 5
+    },
+    {
+      "sent": "2026-11-18",
+      "city": "Las Vegas",
+      "code": "LAS",
+      "airline": "Southwest",
+      "fare": 352,
+      "lat": 36.084,
+      "lon": -115.154,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": -2
+    },
+    {
+      "sent": "2026-11-11",
+      "city": "Fort Lauderdale",
+      "code": "FLL",
+      "airline": "Delta",
+      "fare": 509,
+      "lat": 26.072,
+      "lon": -80.153,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": 5
+    },
+    {
+      "sent": "2026-11-04",
+      "city": "San Diego",
+      "code": "SAN",
+      "airline": "Southwest",
+      "fare": 299,
+      "lat": 32.734,
+      "lon": -117.19,
+      "label_anchor": "start",
+      "label_dx": 8,
+      "label_dy": 12
+    },
+    {
+      "sent": "2026-10-28",
+      "city": "Honolulu",
+      "code": "HNL",
+      "airline": "Southwest",
+      "fare": 600,
+      "lat": 21.319,
+      "lon": -157.922,
+      "label_anchor": "middle",
+      "label_dx": 0,
+      "label_dy": 20
+    }
+  ],
+  "origin": {
+    "code": "SLC",
+    "lat": 40.788,
+    "lon": -111.978
+  }
 }

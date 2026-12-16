@@ -21,6 +21,10 @@ description: FlightBridge builds white-label technology that takes travel agenci
         <h2 id="board-title" class="board-title">Departures <span>from Salt Lake City</span></h2>
         <p class="board-sub">Real deals FlightBridge found and emailed to Traverse Tours travelers</p>
       </div>
+      <div class="board-body">
+        <div class="board-map">
+          {{route_map}}
+        </div>
       <table class="board-table">
         <thead>
           <tr>
@@ -28,13 +32,13 @@ description: FlightBridge builds white-label technology that takes travel agenci
             <th scope="col" class="b-code">To</th>
             <th scope="col" class="b-airline">Airline</th>
             <th scope="col" class="b-fare">Round trip</th>
-            <th scope="col" class="b-status">Status</th>
           </tr>
         </thead>
         <tbody>
 {{departures}}
         </tbody>
       </table>
+      </div>
       <figcaption class="board-foot">Fares as of the day each email went out. They are not current prices. Every booking request went to a Traverse Tours agent.</figcaption>
     </figure>
   </div>

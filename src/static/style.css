@@ -188,11 +188,9 @@ p, dd, li { max-width: 68ch; }
 .board-table tbody tr:first-child td { border-top: 0; }
 .board-table th:first-child, .board-table td:first-child { padding-left: 0; }
 .board-table th:last-child, .board-table td:last-child { padding-right: 0; }
-.b-city { font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem); font-weight: 600; color: var(--flap-ink); }
+.b-city { white-space: nowrap; font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem); font-weight: 600; color: var(--flap-ink); }
 .b-airline { font-size: 1.05rem; color: var(--muted-dark); }
 .board-table .b-fare { text-align: right; }
-.b-status { white-space: nowrap; font-size: 1.05rem; font-weight: 600; color: var(--emerald-bright); }
-.status-dot { display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: var(--emerald-bright); vertical-align: 0.12em; }
 
 /* Split-flap cells: each character on its own card with a hinge across the middle. */
 .flaps { display: inline-flex; gap: 3px; }
@@ -207,6 +205,38 @@ p, dd, li { max-width: 68ch; }
 }
 .flap::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: rgba(0, 0, 0, 0.65); }
 .b-fare .flap { color: #fff; }
+
+/* Route map across the top of the board, the board rows below. Same order as the rows. */
+.board-body { display: grid; gap: clamp(12px, 2vw, 24px); padding-top: clamp(12px, 2vw, 24px); }
+.board-map { min-width: 0; }
+.route-map { display: block; width: 100%; height: auto; }
+.map-land { fill: #14233a; stroke: #24395a; stroke-width: 0.7; }
+.map-borders { fill: none; stroke: #1a2a42; stroke-width: 0.6; }
+.route {
+  fill: none; stroke: var(--emerald-bright); stroke-width: 1.8; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.9;
+  transition: opacity 160ms ease, stroke 160ms ease, stroke-width 160ms ease;
+}
+.ap circle { fill: var(--flap-ink); }
+.ap text, .origin text { font: 600 15px/1 var(--heading); font-stretch: 75%; letter-spacing: 0.04em; fill: #c9d3df; }
+.origin circle { fill: var(--emerald-bright); }
+.origin .origin-ring { fill: none; stroke: var(--emerald-bright); stroke-width: 1.5; opacity: 0.45; }
+.origin text { fill: #fff; font-size: 17px; }
+
+/* Point at a row on the board and its route lights up. */
+.board-table tbody tr { transition: background-color 160ms ease; }
+.board-table tbody tr:hover { background: rgba(63, 198, 138, 0.06); }
+.board:has(tbody tr:hover) .route { opacity: 0.22; }
+.board:has(tbody tr:nth-child(1):hover) .route:nth-child(1),
+.board:has(tbody tr:nth-child(2):hover) .route:nth-child(2),
+.board:has(tbody tr:nth-child(3):hover) .route:nth-child(3),
+.board:has(tbody tr:nth-child(4):hover) .route:nth-child(4),
+.board:has(tbody tr:nth-child(5):hover) .route:nth-child(5),
+.board:has(tbody tr:nth-child(6):hover) .route:nth-child(6),
+.board:has(tbody tr:nth-child(7):hover) .route:nth-child(7),
+.board:has(tbody tr:nth-child(8):hover) .route:nth-child(8),
+.board:has(tbody tr:nth-child(9):hover) .route:nth-child(9),
+.board:has(tbody tr:nth-child(10):hover) .route:nth-child(10) { opacity: 1; stroke: #fff; stroke-width: 2.6; }
 
 .board-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid #1d2a3d; font-size: 0.85rem; color: var(--muted-dark); }
 
@@ -228,6 +258,20 @@ p, dd, li { max-width: 68ch; }
 .board-table .flap:nth-child(2) { animation-duration: 600ms; }
 .board-table .flap:nth-child(3) { animation-duration: 680ms; }
 .board-table .flap:nth-child(4) { animation-duration: 760ms; }
+
+/* Routes draw outward from Salt Lake City in step with the board. */
+@keyframes route-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.route { animation: route-draw 1100ms cubic-bezier(.45, 0, .2, 1) both; }
+.routes .route:nth-child(1) { animation-delay: 150ms; }
+.routes .route:nth-child(2) { animation-delay: 260ms; }
+.routes .route:nth-child(3) { animation-delay: 370ms; }
+.routes .route:nth-child(4) { animation-delay: 480ms; }
+.routes .route:nth-child(5) { animation-delay: 590ms; }
+.routes .route:nth-child(6) { animation-delay: 700ms; }
+.routes .route:nth-child(7) { animation-delay: 810ms; }
+.routes .route:nth-child(8) { animation-delay: 920ms; }
+.airports { animation: fade-in 500ms ease 1300ms both; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero h1 { max-width: 17ch; font-size: clamp(2.35rem, 1.5rem + 3vw, 3.65rem); }
 .hero-photo img { border-radius: 4px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; }
@@ -389,14 +433,18 @@ p, dd, li { max-width: 68ch; }
 @media (max-width: 959px) {
   .hero-top { grid-template-columns: 1fr; align-items: start; }
 }
+@media (max-width: 600px) {
+  .ap text { font-size: 24px; }
+  .origin text { font-size: 26px; }
+  .route { stroke-width: 2.6; }
+  .ap circle { r: 6px; }
+}
 @media (max-width: 720px) {
   .board-table .b-airline { display: none; }
   .board-table th, .board-table td { padding-inline: 6px; }
   .flap { font-size: 1.05rem; }
 }
 @media (max-width: 460px) {
-  .board-table .b-status { font-size: 0.85rem; }
-  .status-dot { display: none; }
   .b-city { font-size: 0.98rem; }
   .flaps { gap: 2px; }
   .flap { font-size: 0.92rem; width: 1em; }
@@ -438,5 +486,5 @@ p, dd, li { max-width: 68ch; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
-  .board-table .flap { animation: none !important; }
+  .board-table .flap, .route, .airports { animation: none !important; }
 }

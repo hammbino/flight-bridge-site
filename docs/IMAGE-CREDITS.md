@@ -33,3 +33,9 @@ The two photos in the original zip (`agent.jpg`, `travel.jpg`) were the AI-gener
 | Inter (variable, latin subset) | `src/static/fonts/inter-latin-var.woff2` | SIL Open Font License 1.1. Downloaded from Google Fonts 2026-12-15, self-hosted. |
 
 Both are the fonts used in the company presentation.
+
+## Map
+
+| File | Source | License |
+|---|---|---|
+| `src/data/basemap.json` (home page route map) | Natural Earth 1:50m admin 0 countries and admin 1 boundary lines (https://www.naturalearthdata.com), simplified by `scripts/make_route_map.py` | Public domain. No attribution required. |
