@@ -2,6 +2,7 @@
 path: /
 title: FlightBridge | Travel technology for agencies
 description: FlightBridge builds white-label technology that takes travel agencies from deal discovery to booked trips, with real agents doing the booking.
+board: true
 ---
 <section class="hero hero-board">
   <div class="wrap">
@@ -20,26 +21,18 @@ description: FlightBridge builds white-label technology that takes travel agenci
       <div class="board-head">
         <h2 id="board-title" class="board-title">Departures <span>from Salt Lake City</span></h2>
         <p class="board-sub">Real deals FlightBridge found and emailed to Traverse Tours travelers</p>
+        <input type="checkbox" id="board-pause" class="board-pause-input">
+        <label for="board-pause" class="board-pause"><span class="when-running">Pause</span><span class="when-paused">Play</span><span class="visually-hidden"> the departure board</span></label>
       </div>
       <div class="board-body">
         <div class="board-map">
           {{route_map}}
         </div>
-      <table class="board-table">
-        <thead>
-          <tr>
-            <th scope="col" class="b-city">Destination</th>
-            <th scope="col" class="b-code">To</th>
-            <th scope="col" class="b-airline">Airline</th>
-            <th scope="col" class="b-fare">Round trip</th>
-          </tr>
-        </thead>
-        <tbody>
-{{departures}}
-        </tbody>
-      </table>
+        <div class="board-list">
+          {{departures}}
+        </div>
       </div>
-      <figcaption class="board-foot">Fares as of the day each email went out. They are not current prices. Every booking request went to a Traverse Tours agent.</figcaption>
+      <figcaption class="board-foot">Round-trip fares as of the day each email went out. They are not current prices. Every booking request went to a Traverse Tours agent.</figcaption>
     </figure>
   </div>
 </section>

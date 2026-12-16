@@ -1,7 +1,74 @@
 {
-  "_note": "Deal emails actually sent to Traverse Tours subscribers. Source: Flight-Bridge repo scripts/deals/*.json (sent date, price, airline). Fares are as sent, not current. Newest first. lat/lon are the airports (for the route map); label_* place the airport code on the map.",
+  "_note": "Flight deals actually sent to Traverse Tours subscribers (weekly deal emails and the Monday member lists; Kit confirms each send). Source: Flight-Bridge repo scripts/deals/. Fares are as sent, not current. Newest first. Gold Coast (Dec 7) is left out because its fare was never confirmed. VIP packages are left out because they are package prices, not airfares. lat/lon are the airports; label_* place the airport code on the map.",
   "from": "Salt Lake City",
+  "origin": {
+    "code": "SLC",
+    "lat": 40.788,
+    "lon": -111.978
+  },
+  "page_size": 4,
+  "seconds_per_page": 7,
   "rows": [
+    {
+      "sent": "2026-12-14",
+      "city": "Athens",
+      "code": "ATH",
+      "airline": "American",
+      "fare": 1197,
+      "lat": 37.936,
+      "lon": 23.947,
+      "label_anchor": "end",
+      "label_dx": -9,
+      "label_dy": -8
+    },
+    {
+      "sent": "2026-12-14",
+      "city": "Austin",
+      "code": "AUS",
+      "airline": "Southwest",
+      "fare": 339,
+      "lat": 30.194,
+      "lon": -97.67,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": 5
+    },
+    {
+      "sent": "2026-12-14",
+      "city": "Florence",
+      "code": "FLR",
+      "airline": "Delta",
+      "fare": 987,
+      "lat": 43.81,
+      "lon": 11.205,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": -6
+    },
+    {
+      "sent": "2026-12-14",
+      "city": "Moab",
+      "code": "CNY",
+      "airline": "Delta",
+      "fare": 210,
+      "lat": 38.755,
+      "lon": -109.755,
+      "label_anchor": "start",
+      "label_dx": 8,
+      "label_dy": 12
+    },
+    {
+      "sent": "2026-12-14",
+      "city": "Barcelona",
+      "code": "BCN",
+      "airline": "American",
+      "fare": 977,
+      "lat": 41.297,
+      "lon": 2.078,
+      "label_anchor": "end",
+      "label_dx": -9,
+      "label_dy": 12
+    },
     {
       "sent": "2026-12-09",
       "city": "St. Thomas",
@@ -10,9 +77,45 @@
       "fare": 418,
       "lat": 18.337,
       "lon": -64.973,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": 5
+    },
+    {
+      "sent": "2026-12-07",
+      "city": "Reykjavik",
+      "code": "KEF",
+      "airline": "Alaska",
+      "fare": 696,
+      "lat": 63.985,
+      "lon": -22.605,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": 5
+    },
+    {
+      "sent": "2026-12-07",
+      "city": "Rarotonga",
+      "code": "RAR",
+      "airline": "Hawaiian",
+      "fare": 1259,
+      "lat": -21.203,
+      "lon": -159.806,
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": 5
+    },
+    {
+      "sent": "2026-12-07",
+      "city": "Monterey",
+      "code": "MRY",
+      "airline": "Delta",
+      "fare": 299,
+      "lat": 36.587,
+      "lon": -121.843,
       "label_anchor": "end",
       "label_dx": -9,
-      "label_dy": 5
+      "label_dy": 4
     },
     {
       "sent": "2026-12-02",
@@ -36,7 +139,7 @@
       "lon": -117.868,
       "label_anchor": "end",
       "label_dx": -9,
-      "label_dy": -3
+      "label_dy": 4
     },
     {
       "sent": "2026-11-25",
@@ -58,9 +161,9 @@
       "fare": 352,
       "lat": 36.084,
       "lon": -115.154,
-      "label_anchor": "start",
-      "label_dx": 9,
-      "label_dy": -2
+      "label_anchor": "end",
+      "label_dx": -9,
+      "label_dy": 4
     },
     {
       "sent": "2026-11-11",
@@ -82,9 +185,9 @@
       "fare": 299,
       "lat": 32.734,
       "lon": -117.19,
-      "label_anchor": "start",
-      "label_dx": 8,
-      "label_dy": 12
+      "label_anchor": "end",
+      "label_dx": -9,
+      "label_dy": 8
     },
     {
       "sent": "2026-10-28",
@@ -94,14 +197,9 @@
       "fare": 600,
       "lat": 21.319,
       "lon": -157.922,
-      "label_anchor": "middle",
-      "label_dx": 0,
-      "label_dy": 20
+      "label_anchor": "start",
+      "label_dx": 9,
+      "label_dy": 5
     }
-  ],
-  "origin": {
-    "code": "SLC",
-    "lat": 40.788,
-    "lon": -111.978
-  }
+  ]
 }

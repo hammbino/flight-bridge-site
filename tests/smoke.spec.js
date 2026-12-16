@@ -89,3 +89,12 @@ test("contact uses the public address and a mailto link", async ({ page }) => {
   const href = await page.locator(".contact-main .button").getAttribute("href");
   expect(href).toMatch(/^mailto:owner@flight-bridge\.com\?subject=/);
 });
+
+test("departure board lists every deal for screen readers and can be paused", async ({ page, request }) => {
+  await page.goto("/");
+  const deals = require("../src/data/departures.json").rows;
+  await expect(page.locator(".board .visually-hidden tbody tr")).toHaveCount(deals.length);
+  await expect(page.locator(".board-visual")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.getByLabel("Pause the departure board", { exact: false })).toHaveCount(1);
+  expect((await request.get("/board.css")).status()).toBe(200);
+});

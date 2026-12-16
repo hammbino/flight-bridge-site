@@ -8,7 +8,7 @@ from https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
 
     python3 scripts/make_route_map.py COUNTRIES.geojson STATE_LINES.geojson
 
-Mercator projection, cropped from Hawaii to the Virgin Islands. Shapes are simplified
+Mercator projection, cropped from Hawaii and the Cook Islands east to Greece and north to Iceland. Shapes are simplified
 (Douglas-Peucker) so the whole map stays small. build.py uses the same projection
 numbers to place airports and draw routes.
 """
@@ -18,10 +18,10 @@ import sys
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "src" / "data" / "basemap.json"
-WEST, EAST, SOUTH, NORTH = -162.0, -61.0, 15.5, 50.5
+WEST, EAST, SOUTH, NORTH = -166.0, 30.0, -26.0, 67.0
 WIDTH = 1000.0
-TOLERANCE = 0.9  # px
-KEEP = {"USA", "CAN", "MEX", "CUB", "BHS", "HTI", "DOM", "JAM", "PRI", "VIR", "BLZ", "GTM", "HND", "SLV", "NIC"}
+TOLERANCE = 1.3  # px
+STATE_LINES = ("USA",)  # internal boundaries drawn faintly; countries come from their outlines
 
 
 def merc(lat):
@@ -74,8 +74,6 @@ def ring_path(coords, closed):
 def main(countries_path, states_path):
     land = []
     for f in json.loads(Path(countries_path).read_text())["features"]:
-        if f["properties"]["ADM0_A3"] not in KEEP:
-            continue
         g = f["geometry"]
         polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         for poly in polys:
@@ -83,7 +81,7 @@ def main(countries_path, states_path):
                 land.append(ring_path(ring, True))
     lines = []
     for f in json.loads(Path(states_path).read_text())["features"]:
-        if f["properties"].get("ADM0_A3") not in ("USA", "MEX", "CAN"):
+        if f["properties"].get("ADM0_A3") not in STATE_LINES:
             continue
         g = f["geometry"]
         parts = g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]
