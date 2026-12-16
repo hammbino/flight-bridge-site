@@ -12,8 +12,10 @@ Python 3 standard library only. Run: python3 build.py
   The body is dropped into src/layout.html.
 - sitemap.xml and robots.txt are generated from the pages.
 """
+import json
 import re
 import shutil
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -63,6 +65,29 @@ def fill(text, values):
     return re.sub(r"\{\{(\w+)\}\}", sub, text)
 
 
+def flaps(text):
+    """Split-flap characters: one cell per character, read as a whole by screen readers."""
+    cells = "".join(f'<span class="flap">{escape(c)}</span>' for c in text)
+    return f'<span class="flaps" aria-hidden="true">{cells}</span><span class="visually-hidden">{escape(text)}</span>'
+
+
+def departure_board():
+    """The home page board, built from src/data/departures.json (real sent deal emails)."""
+    data = json.loads((SRC / "data" / "departures.json").read_text())
+    rows = []
+    for r in data["rows"]:
+        sent = date.fromisoformat(r["sent"])
+        sent_label = f"{sent:%b} {sent.day}"
+        rows.append(f"""        <tr>
+          <td class="b-city">{escape(r["city"])}</td>
+          <td class="b-code">{flaps(r["code"])}</td>
+          <td class="b-airline">{escape(r["airline"])}</td>
+          <td class="b-fare">{flaps(f"${r['fare']}")}</td>
+          <td class="b-status"><span class="status-dot" aria-hidden="true"></span>Sent {sent_label}</td>
+        </tr>""")
+    return "\n".join(rows)
+
+
 def nav_links(current):
     out = []
     for label, url in NAV:
@@ -84,6 +109,7 @@ def render(layout, meta, body):
         canonical="" if meta.get("noindex") == "true" else f'<link rel="canonical" href="{SITE}{path}">',
         nav=nav_links(path),
         og_image=SITE + "/assets/brand/og-image.png",
+        departures=departure_board(),
     )
     # Shared blocks in src/partials/<name>.html are available as {{partial_<name>}}.
     for part in sorted((SRC / "partials").glob("*.html")):

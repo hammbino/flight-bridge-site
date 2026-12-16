@@ -3,22 +3,39 @@ path: /
 title: FlightBridge | Travel technology for agencies
 description: FlightBridge builds white-label technology that takes travel agencies from deal discovery to booked trips, with real agents doing the booking.
 ---
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
+<section class="hero hero-board">
+  <div class="wrap">
+    <div class="hero-top">
       <h1>From travel deals to booked trips. One connected platform.</h1>
-      <p class="lead">FlightBridge builds white-label technology for travel agencies. We find the deals, send them to your travelers under your brand, and hand every booking to one of your agents.</p>
-      <div class="actions">
-        <a class="button" href="/contact/">Partner with us</a>
-        <a class="button button-quiet" href="/platform/">Explore the platform</a>
+      <div class="hero-side">
+        <p class="lead">FlightBridge builds white-label technology for travel agencies. We find the deals, send them to your travelers under your brand, and hand every booking to one of your agents.</p>
+        <div class="actions">
+          <a class="button" href="/contact/">Partner with us</a>
+          <a class="button button-quiet" href="/platform/">Explore the platform</a>
+        </div>
       </div>
-      <p class="tagline">Bridging operations. <strong>Powering what's next.</strong></p>
     </div>
-    <figure class="hero-photo">
-      <picture>
-        <source type="image/webp" srcset="/assets/photos/airport-gate-800.webp 800w, /assets/photos/airport-gate-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 100vw">
-        <img src="/assets/photos/airport-gate-1600.jpg" srcset="/assets/photos/airport-gate-800.jpg 800w, /assets/photos/airport-gate-1600.jpg 1600w" sizes="(min-width: 960px) 46vw, 100vw" width="1600" height="900" alt="An airliner parked at a gate, seen through the windows of a quiet terminal" fetchpriority="high">
-      </picture>
+
+    <figure class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title" class="board-title">Departures <span>from Salt Lake City</span></h2>
+        <p class="board-sub">Real deals FlightBridge found and emailed to Traverse Tours travelers</p>
+      </div>
+      <table class="board-table">
+        <thead>
+          <tr>
+            <th scope="col" class="b-city">Destination</th>
+            <th scope="col" class="b-code">To</th>
+            <th scope="col" class="b-airline">Airline</th>
+            <th scope="col" class="b-fare">Round trip</th>
+            <th scope="col" class="b-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+{{departures}}
+        </tbody>
+      </table>
+      <figcaption class="board-foot">Fares as of the day each email went out. They are not current prices. Every booking request went to a Traverse Tours agent.</figcaption>
     </figure>
   </div>
 </section>

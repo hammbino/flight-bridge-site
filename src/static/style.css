@@ -1,12 +1,15 @@
 /* FlightBridge site styles.
    Brand: navy #0B1320 and emerald #158B59 (sampled from the presentation and logo), white.
-   Type: Montserrat for headings, Inter for text (the presentation's fonts, self-hosted).
-   Signature element: the route line. Solid = operating today. Dashed = in development. */
+   Type: Archivo for headings and the departure board (wide for headlines, condensed on the
+   board), Inter for text. Both self-hosted, SIL Open Font License.
+   Signature element: the departure board of real deals sent. Secondary: the route line
+   (solid = operating today, dashed = in development). */
 
 @font-face {
-  font-family: "Montserrat";
-  src: url("/fonts/montserrat-latin-var.woff2") format("woff2");
-  font-weight: 600 800;
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
 }
 @font-face {
@@ -34,7 +37,10 @@
   --text-muted: var(--muted-dark);
   --wrap: 1180px;
   --gutter: clamp(20px, 4vw, 40px);
-  --heading: "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  --heading: "Archivo", "Avenir Next", "Segoe UI", sans-serif;
+  --board: #060b14;
+  --flap: #141e2e;
+  --flap-ink: #f6f1e3;
   --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -56,7 +62,8 @@ figure { margin: 0; }
 
 h1, h2, h3 {
   font-family: var(--heading);
-  font-weight: 700;
+  font-weight: 750;
+  font-stretch: 108%;
   margin: 0;
   text-wrap: balance;
 }
@@ -151,6 +158,76 @@ p, dd, li { max-width: 68ch; }
 
 /* Hero */
 .hero { padding-block: clamp(48px, 7vw, 96px); }
+
+/* Home hero: headline and actions above, the departure board below as the main visual. */
+.hero-board { padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 96px); }
+.hero-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: end; }
+.hero-board h1 { max-width: 15ch; margin: 0; font-size: clamp(2.4rem, 1.2rem + 4.2vw, 4.6rem); font-stretch: 112%; font-weight: 800; letter-spacing: -0.03em; line-height: 1.0; }
+.hero-side .lead { margin-bottom: 0; }
+.hero-side .actions { margin-top: 1.5rem; }
+
+.board {
+  margin-top: clamp(40px, 6vw, 72px);
+  background: var(--board);
+  border: 1px solid #1d2a3d;
+  border-radius: 10px;
+  padding: clamp(18px, 2.6vw, 32px) clamp(16px, 2.8vw, 36px) clamp(16px, 2vw, 24px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.board-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 16px; border-bottom: 1px solid #1d2a3d; }
+.board-title { margin: 0; font-size: clamp(1.35rem, 1rem + 1.2vw, 1.9rem); font-stretch: 75%; font-weight: 700; letter-spacing: 0.01em; color: var(--flap-ink); }
+.board-title span { color: var(--muted-dark); font-weight: 500; }
+.board-sub { margin: 0; font-size: 0.9rem; color: var(--muted-dark); }
+
+.board-table { width: 100%; border-collapse: collapse; font-family: var(--heading); font-stretch: 75%; }
+.board-table th {
+  padding: 14px 12px 8px; text-align: left;
+  font: 500 0.8rem/1 var(--text); letter-spacing: 0.02em; color: #7d8da3;
+}
+.board-table td { padding: 9px 12px; border-top: 1px solid #121c2b; vertical-align: middle; }
+.board-table tbody tr:first-child td { border-top: 0; }
+.board-table th:first-child, .board-table td:first-child { padding-left: 0; }
+.board-table th:last-child, .board-table td:last-child { padding-right: 0; }
+.b-city { font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem); font-weight: 600; color: var(--flap-ink); }
+.b-airline { font-size: 1.05rem; color: var(--muted-dark); }
+.board-table .b-fare { text-align: right; }
+.b-status { white-space: nowrap; font-size: 1.05rem; font-weight: 600; color: var(--emerald-bright); }
+.status-dot { display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: var(--emerald-bright); vertical-align: 0.12em; }
+
+/* Split-flap cells: each character on its own card with a hinge across the middle. */
+.flaps { display: inline-flex; gap: 3px; }
+.flap {
+  position: relative; display: inline-grid; place-items: center;
+  width: 1.05em; height: 1.45em;
+  font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.65rem); font-weight: 700; line-height: 1;
+  color: var(--flap-ink);
+  background: linear-gradient(to bottom, #1a2639 0 50%, var(--flap) 50% 100%);
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+.flap::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: rgba(0, 0, 0, 0.65); }
+.b-fare .flap { color: #fff; }
+
+.board-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid #1d2a3d; font-size: 0.85rem; color: var(--muted-dark); }
+
+/* One orchestrated moment: the board's cards flip into place on load, row by row. */
+@keyframes flap-in {
+  0% { transform: perspective(300px) rotateX(-90deg); opacity: 0; }
+  60% { transform: perspective(300px) rotateX(12deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.board-table .flap { animation: flap-in 520ms cubic-bezier(.3, .7, .3, 1) both; transform-origin: 50% 50%; }
+.board-table tr:nth-child(1) .flap { animation-delay: 150ms; }
+.board-table tr:nth-child(2) .flap { animation-delay: 260ms; }
+.board-table tr:nth-child(3) .flap { animation-delay: 370ms; }
+.board-table tr:nth-child(4) .flap { animation-delay: 480ms; }
+.board-table tr:nth-child(5) .flap { animation-delay: 590ms; }
+.board-table tr:nth-child(6) .flap { animation-delay: 700ms; }
+.board-table tr:nth-child(7) .flap { animation-delay: 810ms; }
+.board-table tr:nth-child(8) .flap { animation-delay: 920ms; }
+.board-table .flap:nth-child(2) { animation-duration: 600ms; }
+.board-table .flap:nth-child(3) { animation-duration: 680ms; }
+.board-table .flap:nth-child(4) { animation-duration: 760ms; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero h1 { max-width: 17ch; font-size: clamp(2.35rem, 1.5rem + 3vw, 3.65rem); }
 .hero-photo img { border-radius: 4px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; }
@@ -310,6 +387,21 @@ p, dd, li { max-width: 68ch; }
 
 /* Tablet */
 @media (max-width: 959px) {
+  .hero-top { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 720px) {
+  .board-table .b-airline { display: none; }
+  .board-table th, .board-table td { padding-inline: 6px; }
+  .flap { font-size: 1.05rem; }
+}
+@media (max-width: 460px) {
+  .board-table .b-status { font-size: 0.85rem; }
+  .status-dot { display: none; }
+  .b-city { font-size: 0.98rem; }
+  .flaps { gap: 2px; }
+  .flap { font-size: 0.92rem; width: 1em; }
+}
+@media (max-width: 959px) {
   .hero-grid, .split, .contact-grid { grid-template-columns: 1fr; }
   .hero h1 { max-width: 18ch; }
   .route { grid-template-columns: 1fr 1fr; row-gap: 36px; }
@@ -346,4 +438,5 @@ p, dd, li { max-width: 68ch; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+  .board-table .flap { animation: none !important; }
 }
