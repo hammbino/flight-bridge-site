@@ -38,97 +38,73 @@ board: true
   </div>
 </section>
 
-<section class="section paper" aria-labelledby="loop-heading">
+<section class="section paper path-section" aria-labelledby="path-heading">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="loop-heading">The loop is live. The platform is next.</h2>
-      <p class="lead">Travelers get deals and agent-booked trips today. The software behind the booking side is what we are building now.</p>
+      <h2 id="path-heading">The best fare is gone before most travelers see it.</h2>
+      <p class="lead">So every deal on that board takes the same four steps, from found to booked. Software runs the first two today. A Traverse agent handles the rest by hand while we build the software for it.</p>
     </div>
-    <ol class="route">
-      <li>
-        <h3>Deal found</h3>
-        <p>Flight deals on Monday, a free deal on Wednesday, package trips on Friday.</p>
-      </li>
-      <li>
-        <h3>Deal delivered</h3>
-        <p>Subscribers get the deal in their inbox, from their agency, ready to act on.</p>
-      </li>
-      <li>
-        <h3>Agent books it</h3>
-        <p>The traveler taps Book Now. An agent confirms the details and makes the booking.</p>
-      </li>
-      <li>
-        <h3>Traveler flies</h3>
-        <p>The trip is booked, and a real person is on call if plans change.</p>
-      </li>
-    </ol>
-    <div class="products">
-      <article class="product is-live">
-        <p class="status">Operating today</p>
-        <h3>Email automation</h3>
-        <p>Curated deal emails, sent on a schedule under the agency's own name, with a Book Now request on every deal.</p>
-      </article>
-      <article class="product is-building">
-        <p class="status">In development</p>
-        <h3>Booking engine</h3>
-        <p>From found deal to booked trip in software, with an agent still in the loop.</p>
-      </article>
-      <article class="product is-building">
-        <p class="status">In development</p>
-        <h3>Agency CRM</h3>
-        <p>Travelers, deals and follow-up for an agency, in one place.</p>
-      </article>
+    <div class="path">
+      <ol class="path-steps">
+        <li><h3>Deal found</h3><p>Flight deals on Monday, a free deal on Wednesday, package trips on Friday.</p></li>
+        <li><h3>Deal delivered</h3><p>Subscribers get the deal in their inbox, from their agency, ready to act on.</p></li>
+        <li><h3>Agent books it</h3><p>The traveler taps Book Now. An agent confirms the details and makes the booking.</p></li>
+        <li><h3>Traveler flies</h3><p>The trip is booked, and a real person is on call if plans change.</p></li>
+      </ol>
+      <ul class="lanes" aria-label="What runs each step">
+        <li class="lane is-live span-1-2">
+          <p class="status">Operating today</p>
+          <h3>Email automation</h3>
+          <p>Curated deal emails, sent on a schedule under the agency's own name, with a Book Now request on every deal.</p>
+          <p class="lane-covers">Covers deal found and deal delivered.</p>
+        </li>
+        <li class="lane is-live span-3-4">
+          <p class="status">Operating today</p>
+          <h3>Traverse agents</h3>
+          <p>Every Book Now request goes to a person, who books the trip and stays on call.</p>
+          <p class="lane-covers">Covers agent books it and traveler flies.</p>
+        </li>
+        <li class="lane is-building span-3-4">
+          <p class="status">In development</p>
+          <h3>Booking engine</h3>
+          <p>From found deal to booked trip in software, with an agent still in the loop.</p>
+          <p class="lane-covers">Will cover agent books it and traveler flies.</p>
+        </li>
+        <li class="lane is-building span-1-4">
+          <p class="status">In development</p>
+          <h3>Agency CRM</h3>
+          <p>Travelers, deals and follow-up for an agency, in one place.</p>
+          <p class="lane-covers">Will cover all four steps.</p>
+        </li>
+      </ul>
     </div>
-    <p class="legend"><span class="legend-live">Solid line: running today with our first agency partner.</span> <span class="legend-building">Dashed line: being built.</span></p>
     <p><a class="text-link" href="/platform/">How the platform works</a></p>
   </div>
 </section>
 
-<section class="section" aria-labelledby="problem-heading">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="problem-heading">The best fare is gone before most travelers see it.</h2>
-      <p class="lead">Travelers don't need more search results. They need the right deal, booked.</p>
-    </div>
-    <dl class="points">
-      <div>
-        <dt>Deals vanish fast</dt>
-        <dd>Good fares and packages show up briefly, then disappear. Miss the window and the trip costs more or doesn't happen.</dd>
-      </div>
-      <div>
-        <dt>Searching takes hours</dt>
-        <dd>Comparing routes, dates and fine print across sites is slow, confusing and easy to get wrong.</dd>
-      </div>
-      <div>
-        <dt>Agents can't scale by hand</dt>
-        <dd>Independent agencies have the expertise travelers want. Manual email and booking work doesn't grow with them.</dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
-<section class="section paper" aria-labelledby="partner-heading">
-  <div class="wrap split">
-    <div>
+<section class="section paper proof-section" aria-labelledby="partner-heading">
+  <div class="wrap proof">
+    <div class="proof-text">
       <h2 id="partner-heading">Proven with a working agency.</h2>
       <p class="lead">Traverse Tours &amp; Travel is our first agency partner. It has contracted FlightBridge for its email automation and its flight booking engine.</p>
-      <p>Traverse travelers get deal emails every Monday, Wednesday and Friday. When they want a trip, a Traverse agent books it. Running that every week is how we test each part of the platform before another agency sees it.</p>
+      <p>Traverse has booked trips for travelers for 13 years and served more than 10,000 clients. Its travelers get deal emails every Monday, Wednesday and Friday. Running that every week is how we test each part of the platform before another agency sees it.</p>
       <p><a class="text-link" href="/agencies/">What this means for your agency</a></p>
     </div>
-    <ul class="facts" aria-label="About Traverse Tours">
-      <li><strong>13 years</strong> booking trips for travelers</li>
-      <li><strong>10,000+</strong> clients served</li>
-      <li><strong>3 deal emails</strong> a week, built with FlightBridge</li>
-    </ul>
+    <table class="week">
+      <caption>Deal emails, every week</caption>
+      <tbody>
+        <tr><th scope="row"><span class="flaps" aria-hidden="true"><span class="flap">M</span><span class="flap">O</span><span class="flap">N</span></span><span class="visually-hidden">Monday</span></th><td>Flight deals</td></tr>
+        <tr class="is-off"><th scope="row"><span class="flaps" aria-hidden="true"><span class="flap">T</span><span class="flap">U</span><span class="flap">E</span></span><span class="visually-hidden">Tuesday</span></th><td><span class="visually-hidden">No email</span></td></tr>
+        <tr><th scope="row"><span class="flaps" aria-hidden="true"><span class="flap">W</span><span class="flap">E</span><span class="flap">D</span></span><span class="visually-hidden">Wednesday</span></th><td>A free deal</td></tr>
+        <tr class="is-off"><th scope="row"><span class="flaps" aria-hidden="true"><span class="flap">T</span><span class="flap">H</span><span class="flap">U</span></span><span class="visually-hidden">Thursday</span></th><td><span class="visually-hidden">No email</span></td></tr>
+        <tr><th scope="row"><span class="flaps" aria-hidden="true"><span class="flap">F</span><span class="flap">R</span><span class="flap">I</span></span><span class="visually-hidden">Friday</span></th><td>Package trips</td></tr>
+      </tbody>
+    </table>
   </div>
-</section>
 
-<section class="section" aria-labelledby="founders-heading">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="founders-heading">A builder and a travel operator.</h2>
-      <p class="lead">One founder builds the software. The other runs the agency that proves it with real travelers.</p>
-    </div>
+  <div class="wrap founders-block">
+    <h2 id="founders-heading" class="founders-title">A builder and a travel operator.</h2>
+    <p class="lead">One founder builds the software. The other runs the agency that proves it with real travelers.</p>
     <div class="founders">
       <div class="founder">
         <h3>Jeffrey Hammond</h3>

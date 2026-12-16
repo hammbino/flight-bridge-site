@@ -399,6 +399,88 @@ p, dd, li { max-width: 68ch; }
   color: transparent; -webkit-text-stroke: 2px var(--emerald); margin-bottom: 0.2em;
 }
 
+/* Home: the path a deal takes. Steps across the top; below, a bar for each thing
+   that runs those steps, spanning the steps it covers. Solid = operating today,
+   dashed = in development. */
+.path { display: grid; gap: clamp(36px, 4vw, 52px); }
+.path-steps, .lanes { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 28px; }
+.path-steps li { position: relative; padding-top: 40px; }
+.path-steps li::before {
+  content: ""; position: absolute; top: 0; left: 0; z-index: 1;
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 4px solid var(--emerald); background: var(--paper);
+}
+.path-steps li:last-child::before { background: var(--emerald); }
+.path-steps li::after {
+  content: ""; position: absolute; top: 8px; left: 20px; right: -28px;
+  height: 4px; background: var(--emerald);
+}
+.path-steps li:last-child::after { display: none; }
+.path-steps p { color: var(--text-muted); margin: 0; }
+.lanes { row-gap: 28px; padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line-light); }
+.lane { max-width: none; padding-top: 16px; border-top: 4px solid var(--emerald); }
+.lane.is-building { border-top-style: dashed; }
+.lane h3 { margin-bottom: 0.3em; }
+.lane p:not(.status) { color: var(--text-muted); margin: 0; max-width: 46ch; }
+.lane.is-building .status { color: var(--text-muted); }
+.lane.is-building .status::before { background: transparent; }
+.span-1-2 { grid-column: 1 / 3; }
+.span-3-4 { grid-column: 3 / 5; }
+.span-1-4 { grid-column: 1 / 5; }
+.lane .lane-covers {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Home: the partner and the founders, one light section split by a rule */
+.proof-section { padding-top: 0; }
+.proof {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center;
+}
+.proof-text .text-link { margin-top: 0.5rem; }
+.week {
+  width: 100%; border-collapse: collapse;
+  background: var(--board); color: var(--flap-ink); border-radius: 8px; overflow: hidden;
+  font-family: var(--heading);
+}
+.week caption {
+  caption-side: top; text-align: left; padding: 0 0 12px;
+  font: 600 0.95rem/1.3 var(--text); color: var(--muted);
+}
+.week th, .week td { padding: 14px 20px; border-top: 1px solid #121c2b; text-align: left; }
+.week tr:first-child th, .week tr:first-child td { border-top: 0; }
+.week th { width: 1%; white-space: nowrap; font-weight: 700; }
+.week td { font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.35rem); font-weight: 600; font-stretch: 85%; }
+.week .flap { font-size: 1.15rem; }
+.week .is-off .flap { color: #56647a; background: #0d1522; }
+.week .is-off td::before { content: ""; display: block; border-top: 2px dotted #26384f; width: 3.5em; }
+.founders-block { margin-top: clamp(56px, 8vw, 104px); }
+.founders-block::before { content: ""; display: block; border-top: 1px solid var(--line-light); margin-bottom: clamp(48px, 6vw, 80px); }
+.founders-title { margin-bottom: 0.4em; }
+.founders-block .lead { margin-bottom: clamp(28px, 3vw, 40px); }
+
+@media (max-width: 959px) {
+  .path-steps { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+  .path-steps li:nth-child(2)::after { display: none; }
+  .lanes { grid-template-columns: 1fr 1fr; }
+  .span-1-2, .span-3-4 { grid-column: auto; }
+  .span-1-4 { grid-column: 1 / -1; }
+  .lane .lane-covers {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; white-space: normal;
+    margin-top: 0.6rem; font-size: 0.875rem;
+  }
+  .proof { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .path-steps { grid-template-columns: 1fr; row-gap: 28px; }
+  .path-steps li { padding: 0 0 0 40px; }
+  .path-steps li::after, .path-steps li:nth-child(2)::after {
+    display: block; top: 20px; left: 8px; right: auto; bottom: -28px; width: 4px; height: auto;
+  }
+  .path-steps li:last-child::after { display: none; }
+  .lanes { grid-template-columns: 1fr; }
+}
+
 /* Call to action band */
 .cta-band { border-top: 4px solid var(--emerald); background: var(--navy-2); padding-block: clamp(48px, 6vw, 72px); }
 .cta-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
