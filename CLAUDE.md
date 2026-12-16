@@ -13,3 +13,4 @@ This repo is public. Keep only site files here. Project notes, decisions, launch
 - **Photos:** free Unsplash License (not Unsplash+), self-hosted, listed in `docs/IMAGE-CREDITS.md`.
 - **DNS:** flight-bridge.com DNS is at GoDaddy and also carries Google Workspace mail, Kit sending and deals.flight-bridge.com. Never change DNS without Jeffrey's go-ahead for that specific change.
 - Run `npm test` and look at screenshots before saying something works.
+- **Departure board** (home page): `src/data/departures.json`. Only deals Kit confirms were sent, fare as sent, newest first. Never add a fare marked "to confirm" or a VIP package price. After adding a row with a new airport, check its label on the map (`label_anchor`, `label_dx`, `label_dy`). The map base comes from `scripts/make_route_map.py`.
