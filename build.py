@@ -1,4 +1,4 @@
-"""Build the Flight-Bridge site into dist/.
+"""Build the FlightBridge site into dist/.
 
 Python 3 standard library only. Run: python3 build.py
 
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
 SITE = "https://flight-bridge.com"
-BRAND = "Flight-Bridge"
+BRAND = "FlightBridge"
 CONTACT_EMAIL = "owner@flight-bridge.com"  # provisional, see docs/ai/DECISIONS.md
 
 NAV = [
@@ -34,7 +34,7 @@ NAV = [
 # Values that pages and the layout can use as {{name}}.
 TOKENS = {
     "email": CONTACT_EMAIL,
-    "mailto": f"mailto:{CONTACT_EMAIL}?subject=Flight-Bridge%20partnership",
+    "mailto": f"mailto:{CONTACT_EMAIL}?subject=FlightBridge%20partnership",
     "year": "2026",
 }
 
@@ -73,7 +73,7 @@ def nav_links(current):
 
 def render(layout, meta, body):
     path = meta["path"]
-    # The home page title is written in full; other pages get " | Flight-Bridge".
+    # The home page title is written in full; other pages get " | FlightBridge".
     title = meta["title"] if path == "/" else f"{meta['title']} | {BRAND}"
     values = dict(TOKENS)
     values.update(

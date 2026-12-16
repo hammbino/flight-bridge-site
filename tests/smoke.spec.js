@@ -22,7 +22,7 @@ for (const { path, h1 } of PAGES) {
     expect(res.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toHaveText(h1);
-    await expect(page).toHaveTitle(/Flight-Bridge/);
+    await expect(page).toHaveTitle(/FlightBridge/);
     const desc = await page.locator('meta[name="description"]').getAttribute("content");
     expect(desc.length).toBeGreaterThan(50);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://flight-bridge.com${path}`);

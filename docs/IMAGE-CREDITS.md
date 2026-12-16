@@ -6,7 +6,7 @@ Every image and font on the site, where it came from, and the license. Update th
 
 | File | Source | Notes |
 |---|---|---|
-| `originals/logo.png` | Flight-Bridge approved logo. Came in `flight-bridge-site.zip`, extracted from the company presentation (`Flightbridge Travel LLC_USA.pdf`, PDF image object 12 plus its transparency mask). | Verified 2026-12-15: every visible pixel and the full alpha channel match the logo inside the presentation exactly. 1664 x 1280, RGBA. |
+| `originals/logo.png` | FlightBridge approved logo. Came in `flight-bridge-site.zip`, extracted from the company presentation (`Flightbridge Travel LLC_USA.pdf`, PDF image object 12 plus its transparency mask). | Verified 2026-12-15: every visible pixel and the full alpha channel match the logo inside the presentation exactly. 1664 x 1280, RGBA. |
 | `src/static/assets/brand/logo-*.png` | Scaled copies of `originals/logo.png` (`scripts/make_assets.py`). | Scale only. Proportions (1.3:1) and transparent padding kept. |
 | `favicon.ico`, `apple-touch-icon.png`, `assets/brand/icon-*.png`, `favicon-32.png` | Untouched logo, scaled and centered on a navy (#0B1320) square. | The logo itself is not cropped, redrawn or recolored. |
 | `assets/brand/og-image.png` | Rendered from `scripts/og-image.html` (`node scripts/og-image.js`). | Original logo plus the wordmark and tagline in the presentation fonts, matching slide 1. |

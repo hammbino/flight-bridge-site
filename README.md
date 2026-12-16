@@ -1,6 +1,6 @@
-# Flight-Bridge website
+# FlightBridge website
 
-The website for Flight-Bridge (Flightbridge Travel LLC) at https://flight-bridge.com.
+The website for FlightBridge (Flightbridge Travel LLC) at https://flight-bridge.com.
 
 Plain HTML and CSS built by a small Python script. No framework, database or tracking. Hosted on GitHub Pages.
 
