@@ -95,6 +95,6 @@ test("departure board lists every deal for screen readers and can be paused", as
   const deals = require("../src/data/departures.json").rows;
   await expect(page.locator(".board .visually-hidden tbody tr")).toHaveCount(deals.length);
   await expect(page.locator(".board-visual")).toHaveAttribute("aria-hidden", "true");
-  await expect(page.getByLabel("Pause the departure board", { exact: false })).toHaveCount(1);
+  await expect(page.getByRole("checkbox", { name: "Pause the departure board" })).toHaveCount(1);
   expect((await request.get("/board.css")).status()).toBe(200);
 });
