@@ -84,6 +84,24 @@ test("keyboard: skip link comes first and moves focus to main", async ({ page })
   await expect(page).toHaveURL(/#main$/);
 });
 
+test("departure board bars pick a page, and Play goes back to cycling", async ({ page }) => {
+  await page.goto("/");
+  const d = require("../src/data/departures.json");
+  const pages = Math.ceil(d.rows.length / d.page_size);
+  await expect(page.locator(".board-dots .pip")).toHaveCount(pages);
+  const last = pages - 1;
+  await page.locator(`.pip-${last}`).click();
+  await expect(page.locator(`#bp-pick-${last}`)).toBeChecked();
+  await page.mouse.move(0, 0); // hovering the board pauses it; move away so only the pick holds it
+  await page.waitForTimeout(700);
+  await expect(page.locator(`.bp-${last}`)).toBeVisible();
+  for (let p = 0; p < last; p++) await expect(page.locator(`.bp-${p}`)).toBeHidden();
+  await expect(page.locator(".board-resume")).toBeVisible();
+  await page.locator(".board-resume").click();
+  await expect(page.locator("#board-auto")).toBeChecked();
+  await expect(page.locator(".board-resume")).toBeHidden();
+});
+
 test("contact uses the public address and a mailto link", async ({ page }) => {
   await page.goto("/contact/");
   const href = await page.locator(".contact-main .button").getAttribute("href");

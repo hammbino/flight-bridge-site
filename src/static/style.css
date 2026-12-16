@@ -221,8 +221,18 @@ p, dd, li { max-width: 68ch; }
 .b-city { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem); font-weight: 600; color: var(--flap-ink); }
 .b-airline { font-size: 1.05rem; color: var(--muted-dark); }
 .b-fare { display: flex; justify-content: flex-end; }
-.board-dots { display: flex; gap: 8px; justify-content: center; padding-top: 12px; }
-.pip { width: 22px; height: 3px; border-radius: 2px; background: #2a3b55; overflow: hidden; }
+.board-dots { display: flex; gap: 6px; justify-content: center; padding-top: 6px; }
+/* Each bar is a label for a page radio: a 24px-tall hit area around a thin bar. */
+.pip { display: grid; align-items: center; width: 34px; height: 24px; cursor: pointer; }
+.pip-bar { display: block; height: 3px; border-radius: 2px; background: #2a3b55; overflow: hidden; transition: height 0.15s ease, background-color 0.15s ease; }
+.pip:hover .pip-bar { height: 5px; background: #3d5272; }
+.bp-picker input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.board:has(.bp-picker input:focus-visible) .board-dots { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+/* While a page is picked, Pause becomes Play, which goes back to cycling. */
+.board-resume { display: none; }
+.board:has(.bp-pick:checked) .board-resume { display: inline-flex; }
+.board:has(.bp-pick:checked) .board-pause:not(.board-resume) { display: none; }
+.board-resume::before { width: 0; height: 0; border: 0; border-left: 9px solid currentColor; border-block: 6px solid transparent; }
 .dot { display: block; height: 100%; background: var(--emerald-bright); opacity: 0; visibility: hidden; }
 
 /* Split-flap cells: each character on its own card with a hinge across the middle. */
@@ -295,7 +305,8 @@ p, dd, li { max-width: 68ch; }
   background: currentColor; border: 2px solid currentColor;
 }
 .is-building .status { color: var(--text-muted); }
-.is-building .status::before { background: transparent; border-style: dashed; }
+/* Hollow ring = not live yet (filled dot = live). A dashed border this small reads as a reload arrow. */
+.is-building .status::before { background: transparent; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 32px 0 0; font-size: 0.9rem; color: var(--text-muted); }
 .legend span { display: inline-flex; align-items: center; gap: 10px; }
 .legend span::before { content: ""; width: 32px; border-top: 4px solid var(--emerald); }
@@ -466,5 +477,5 @@ p, dd, li { max-width: 68ch; }
   .bp { grid-area: auto; opacity: 1; visibility: visible; }
   .bp + .bp .b-row:first-child { border-top: 1px solid #121c2b; }
   .routes-live path, .ap-labels text { opacity: 1; }
-  .board-dots, .board-pause, .board-pause-input { display: none; }
+  .board-dots, .board-pause, .board-pause-input, .bp-picker { display: none; }
 }

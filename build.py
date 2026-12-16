@@ -112,13 +112,32 @@ def departure_board():
             if r["page"] == p
         )
         pages.append(f'<div class="bp bp-{p}">{rows}</div>')
+    # Page picker: one radio per page plus "all pages, cycling" (checked by default).
+    # Pure CSS (the site runs no scripts): the bars under the board are their labels,
+    # and board.css shows the picked page while one of these is checked.
+    n = data["pages"]
+    picker = (
+        '<div class="bp-picker">'
+        '<input type="radio" name="board-page" id="board-auto" class="bp-auto" checked '
+        'aria-label="Cycle through every page of deals">'
+        + "".join(
+            f'<input type="radio" name="board-page" id="bp-pick-{p}" class="bp-pick" '
+            f'aria-label="Show deals page {p + 1} of {n}">'
+            for p in range(n)
+        )
+        + "</div>"
+    )
     visual = (
-        '<div class="board-visual" aria-hidden="true">'
+        picker
+        + '<div class="board-visual" aria-hidden="true">'
         '<div class="b-row b-labels"><span class="b-city">Destination</span><span class="b-code">To</span>'
         '<span class="b-airline">Airline</span><span class="b-fare">Round trip</span></div>'
         f'<div class="board-pages">{"".join(pages)}</div>'
         + '<div class="board-dots">'
-        + "".join(f'<span class="pip"><span class="dot dot-{p}"></span></span>' for p in range(data["pages"]))
+        + "".join(
+            f'<label class="pip pip-{p}" for="bp-pick-{p}"><span class="pip-bar"><span class="dot dot-{p}"></span></span></label>'
+            for p in range(n)
+        )
         + "</div>"
         "</div>"
     )
@@ -208,6 +227,19 @@ def board_css():
         ".rl { animation-name: route-live; animation-timing-function: ease-out; }",
         ".bp .flap { animation: flap-cycle %ss cubic-bezier(.3, .7, .3, 1) infinite none; }" % cycle,
     ]
+    # A picked page (bars under the board) stops the cycle and shows just that page.
+    css += [
+        "@keyframes flap-once { 0% { transform: perspective(300px) rotateX(-90deg); } 65% { transform: perspective(300px) rotateX(12deg); } 100% { transform: none; } }",
+        ".board:has(.bp-pick:checked) :is(.bp, .rl, .lbl, .dot, .flap) { animation: none; }",
+    ]
+    for k in range(n):
+        picked = f".board:has(#bp-pick-{k}:checked)"
+        css += [
+            f"{picked} :is(.bp-{k}, .lbl-{k}, .dot-{k}) {{ opacity: 1; visibility: visible; }}",
+            f"{picked} .rl-{k} {{ opacity: 1; stroke-dashoffset: 0; }}",
+            f"{picked} .bp-{k} .flap {{ animation: flap-once 0.6s cubic-bezier(.3, .7, .3, 1) both; }}",
+            f"{picked} .pip-{k} .pip-bar {{ background: #3d5272; }}",
+        ]
     for k in range(n):
         css.append(f".bp-{k}, .rl-{k}, .lbl-{k}, .dot-{k} {{ animation-delay: {k * t}s; }}")
         for row in range(1, data["page_size"] + 1):
