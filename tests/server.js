@@ -15,8 +15,10 @@ const TYPES = {
 
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
-  let file = path.join(ROOT, decodeURIComponent(url.pathname));
-  if (!file.startsWith(ROOT)) { res.writeHead(400); return res.end(); }
+  let decoded;
+  try { decoded = decodeURIComponent(url.pathname); } catch { res.writeHead(400); return res.end(); }
+  let file = path.resolve(ROOT, "." + decoded);
+  if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.writeHead(400); return res.end(); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
     if (!url.pathname.endsWith("/")) { res.writeHead(301, { Location: url.pathname + "/" + url.search }); return res.end(); }
     file = path.join(file, "index.html");
@@ -27,4 +29,4 @@ http.createServer((req, res) => {
   }
   res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
   res.end(fs.readFileSync(file));
-}).listen(PORT, () => console.log(`Serving dist/ at http://localhost:${PORT}`));
+}).listen(PORT, "127.0.0.1", () => console.log(`Serving dist/ at http://localhost:${PORT}`));

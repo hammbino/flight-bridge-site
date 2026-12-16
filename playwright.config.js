@@ -10,6 +10,12 @@ module.exports = defineConfig({
   use: {
     baseURL: process.env.BASE_URL || `http://localhost:${PORT}`,
     channel: process.env.PW_CHANNEL || "chrome",
+    // Pre-launch check: PW_HOST_MAP="flight-bridge.com 185.199.108.153" sends the browser
+    // to GitHub before DNS points there (the certificate isn't issued yet, so errors are ignored).
+    ...(process.env.PW_HOST_MAP && {
+      launchOptions: { args: [`--host-resolver-rules=MAP ${process.env.PW_HOST_MAP}`] },
+      ignoreHTTPSErrors: true,
+    }),
   },
   projects: [
     { name: "phone", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },

@@ -48,6 +48,8 @@ def read_page(path):
     for key in ("path", "title", "description"):
         if key not in meta:
             raise SystemExit(f"{path}: front matter needs {key}")
+    if not re.fullmatch(r"/([a-z0-9-]+/)*", meta["path"]):
+        raise SystemExit(f"{path}: path must look like /name/ (got {meta['path']!r})")
     return meta, text[m.end():]
 
 
