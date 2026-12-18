@@ -197,6 +197,8 @@ p, dd, li { max-width: 68ch; }
 /* Route map across the top, the board below. */
 .board-body { display: grid; gap: clamp(12px, 2vw, 24px); padding-top: clamp(12px, 2vw, 24px); }
 .board-map { min-width: 0; }
+.board-list { min-width: 0; container-type: inline-size; }
+
 .route-map { display: block; width: 100%; height: auto; }
 .map-land { fill: #14233a; stroke: #24395a; stroke-width: 0.6; }
 .map-borders { fill: none; stroke: #1c2d47; stroke-width: 0.5; }
@@ -208,7 +210,15 @@ p, dd, li { max-width: 68ch; }
 .origin circle { fill: var(--emerald-bright); }
 .origin .origin-ring { fill: none; stroke: var(--emerald-bright); stroke-width: 1.5; opacity: 0.45; }
 .origin text { font-size: 17px; }
-
+/* Laptops and up: map and board side by side, so the deals sit beside the map instead of a
+   screen below it. The map is narrower here, so its labels and lines are drawn larger. */
+@media (min-width: 1100px) {
+  .board-body { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; column-gap: clamp(20px, 2.4vw, 36px); }
+  .ap-labels text { font-size: 23px; stroke-width: 5px; }
+  .origin text { font-size: 25px; }
+  .routes-live path { stroke-width: 3; }
+  .routes-faint path { stroke-width: 1.4; }
+}
 /* The board: fixed columns so every page lines up. Pages sit on top of each other and take turns. */
 .board-visual { font-family: var(--heading); font-stretch: 75%; }
 .b-row { display: grid; grid-template-columns: minmax(0, 1.6fr) 7.5em minmax(0, 1fr) 9em; gap: 12px; align-items: center; min-height: 3.6rem; border-top: 1px solid #121c2b; }
@@ -506,6 +516,12 @@ p, dd, li { max-width: 68ch; }
   .routes-live path { stroke-width: 3.4; }
   .routes-faint path { stroke-width: 1.6; }
   .ap-dots circle { r: 6px; }
+}
+/* A narrow board column (phones, or beside the map): drop the airline, smaller cards. */
+@container (max-width: 560px) {
+  .b-airline { display: none; }
+  .b-row { grid-template-columns: minmax(0, 1fr) 4.4em 6.2em; gap: 8px; }
+  .flap { font-size: 1.15rem; }
 }
 @media (max-width: 720px) {
   .b-airline { display: none; }
