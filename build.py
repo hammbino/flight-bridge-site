@@ -24,7 +24,7 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 SITE = "https://flight-bridge.com"
 BRAND = "FlightBridge"
-CONTACT_EMAIL = "owner@flight-bridge.com"  # provisional, see docs/ai/DECISIONS.md
+CONTACT_EMAIL = "owner@flight-bridge.com"  # confirmed by Jeffrey 2026-12-17 (decision W-007 in the private Flight-Bridge repo)
 
 NAV = [
     ("Platform", "/platform/"),
