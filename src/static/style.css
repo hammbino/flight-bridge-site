@@ -455,7 +455,7 @@ p, dd, li { max-width: 68ch; }
 }
 .week caption {
   caption-side: top; text-align: left; padding: 0 0 12px;
-  font: 600 0.95rem/1.3 var(--text); color: var(--muted);
+  font: 600 0.95rem/1.3 var(--text); color: var(--muted); background: var(--paper);
 }
 .week th, .week td { padding: 14px 20px; border-top: 1px solid #121c2b; text-align: left; }
 .week tr:first-child th, .week tr:first-child td { border-top: 0; }
